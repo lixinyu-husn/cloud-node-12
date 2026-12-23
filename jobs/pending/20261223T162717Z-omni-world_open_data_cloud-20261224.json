@@ -1,0 +1,10 @@
+{
+  "id": "omni-world_open_data_cloud-20261224",
+  "type": "python",
+  "timeout": 180,
+  "payload": {
+    "code": "import os, json, urllib.request, ssl, datetime, concurrent.futures\nOUT = os.environ[\"CLOUD_RESULT_DIR\"]\nCTX = ssl._create_unverified_context()\nUA = {\"User-Agent\": \"OmniVirtualIntel/1.0 (cloud fleet)\"}\ndef getj(u, t=18):\n    req = urllib.request.Request(u, headers=UA)\n    with urllib.request.urlopen(req, timeout=t, context=CTX) as r:\n        return json.loads(r.read(4*1024*1024).decode(\"utf-8\", \"replace\"))\ndef gett(u, t=18):\n    req = urllib.request.Request(u, headers=UA)\n    with urllib.request.urlopen(req, timeout=t, context=CTX) as r:\n        return r.read(4*1024*1024).decode(\"utf-8\", \"replace\")\n\nout = {\"platform\": \"World Bank / Coingecko / GDELT\"}\ntry:\n    d = getj(\"https://api.worldbank.org/v2/country/all/indicator/SP.POP.TOTL?format=json&per_page=50\", 20)\n    out[\"worldbank\"] = d[1] if isinstance(d, list) and len(d) > 1 else d\nexcept Exception as e:\n    out[\"worldbank_error\"] = str(e)[:180]\ntry:\n    d = getj(\"https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&order=market_cap_desc&per_page=50&page=1\", 20)\n    out[\"coingecko\"] = [{\"id\": x.get(\"id\"), \"symbol\": x.get(\"symbol\"), \"current_price\": x.get(\"current_price\")} for x in d]\nexcept Exception as e:\n    out[\"coingecko_error\"] = str(e)[:180]\ntry:\n    d = gett(\"https://api.gdeltproject.org/api/v2/doc/doc?query=AI&mode=artlist&maxrecords=30&format=json\", 20)\n    out[\"gdelt\"] = json.loads(d).get(\"articles\")\nexcept Exception as e:\n    out[\"gdelt_error\"] = str(e)[:180]\nopen(os.path.join(OUT, \"_result.json\"), \"w\", encoding=\"utf-8\").write(json.dumps(out, ensure_ascii=False, indent=2))\nprint(\"worlddata\", len(out.get(\"worldbank\") or []), len(out.get(\"coingecko\") or []), len(out.get(\"gdelt\") or []))\n"
+  },
+  "created_at": "2026-12-23T16:27:17+00:00",
+  "created_by": "local-submit"
+}
