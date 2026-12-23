@@ -16,14 +16,26 @@ LOCK = ROOT / ".git" / "fleet_op.lock"
 GIT_TIMEOUT = 60
 
 
+_REMOTE_READY = False
+_AUTH_HDR = None
+
+
 def ensure_remote():
+    global _REMOTE_READY
+    if _REMOTE_READY:
+        return
     subprocess.run(["git", "remote", "set-url", "origin", MIRROR], cwd=str(ROOT), check=True,
                    capture_output=True)
+    _REMOTE_READY = True
 
 
 def auth_header():
-    tok = subprocess.check_output(["gh", "auth", "token"], text=True).strip()
-    return "Authorization: Basic " + base64.b64encode(("x-access-token:" + tok).encode()).decode()
+    """Cache gh token in process memory: never on disk, avoids 7x subprocess per sync."""
+    global _AUTH_HDR
+    if _AUTH_HDR is None:
+        tok = subprocess.check_output(["gh", "auth", "token"], text=True).strip()
+        _AUTH_HDR = "Authorization: Basic " + base64.b64encode(("x-access-token:" + tok).encode()).decode()
+    return _AUTH_HDR
 
 
 sys.path.insert(0, "C:/Users/mzy/AI-Hub/cloud-offload")
