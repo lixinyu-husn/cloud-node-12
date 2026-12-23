@@ -1,0 +1,23 @@
+{
+  "platform": "Reddit",
+  "subs": {
+    "all": {
+      "error": "HTTP Error 403: Blocked"
+    },
+    "technology": {
+      "error": "HTTP Error 403: Blocked"
+    },
+    "MachineLearning": {
+      "error": "HTTP Error 403: Blocked"
+    },
+    "programming": {
+      "error": "HTTP Error 403: Blocked"
+    },
+    "Chinese": {
+      "error": "HTTP Error 403: Blocked"
+    },
+    "worldnews": {
+      "error": "HTTP Error 403: Blocked"
+    }
+  }
+}

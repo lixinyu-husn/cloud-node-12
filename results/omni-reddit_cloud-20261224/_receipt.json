@@ -1,0 +1,27 @@
+{
+  "id": "omni-reddit_cloud-20261224",
+  "status": "ok",
+  "started_at": "2026-12-23T16:26:51+00:00",
+  "finished_at": "2026-12-23T16:26:51+00:00",
+  "duration_sec": 0.35,
+  "runner": "github-actions",
+  "runner_os": "posix",
+  "payload": {
+    "type": "python",
+    "keys": [
+      "code"
+    ]
+  },
+  "files": [
+    {
+      "path": "_result.json",
+      "bytes": 445
+    },
+    {
+      "path": "job.py",
+      "bytes": 1392
+    }
+  ],
+  "stdout_tail": "reddit {'all': {'error': 'HTTP Error 403: Blocked'}, 'technology': {'error': 'HTTP Error 403: Blocked'}, 'MachineLearning': {'error': 'HTTP Error 403: Blocked'}, 'programming': {'error': 'HTTP Error 403: Blocked'}, 'Chinese': {'error': 'HTTP Error 403: Blocked'}, 'worldnews': {'error': 'HTTP Error 403: Blocked'}}\n",
+  "exit_code": 0
+}
