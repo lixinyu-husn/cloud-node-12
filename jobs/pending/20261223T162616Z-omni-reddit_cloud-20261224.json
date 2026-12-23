@@ -1,0 +1,10 @@
+{
+  "id": "omni-reddit_cloud-20261224",
+  "type": "python",
+  "timeout": 180,
+  "payload": {
+    "code": "import os, json, urllib.request, ssl, datetime, concurrent.futures\nOUT = os.environ[\"CLOUD_RESULT_DIR\"]\nCTX = ssl._create_unverified_context()\nUA = {\"User-Agent\": \"OmniVirtualIntel/1.0 (cloud fleet)\"}\ndef getj(u, t=18):\n    req = urllib.request.Request(u, headers=UA)\n    with urllib.request.urlopen(req, timeout=t, context=CTX) as r:\n        return json.loads(r.read(4*1024*1024).decode(\"utf-8\", \"replace\"))\ndef gett(u, t=18):\n    req = urllib.request.Request(u, headers=UA)\n    with urllib.request.urlopen(req, timeout=t, context=CTX) as r:\n        return r.read(4*1024*1024).decode(\"utf-8\", \"replace\")\n\nsubs = [\"all\", \"technology\", \"MachineLearning\", \"programming\", \"Chinese\", \"worldnews\"]\nout = {\"platform\": \"Reddit\", \"subs\": {}}\nfor s in subs:\n    try:\n        d = getj(\"https://www.reddit.com/r/\" + s + \"/top.json?limit=25&t=day\", 15)\n        out[\"subs\"][s] = [{\"title\": x[\"data\"].get(\"title\"), \"score\": x[\"data\"].get(\"score\"),\n                           \"url\": x[\"data\"].get(\"url\"), \"permalink\": x[\"data\"].get(\"permalink\")}\n                          for x in (d.get(\"data\") or {}).get(\"children\", [])]\n    except Exception as e:\n        out[\"subs\"][s] = {\"error\": str(e)[:150]}\nopen(os.path.join(OUT, \"_result.json\"), \"w\", encoding=\"utf-8\").write(json.dumps(out, ensure_ascii=False, indent=2))\nprint(\"reddit\", {k: len(v) if isinstance(v, list) else v for k, v in out[\"subs\"].items()})\n"
+  },
+  "created_at": "2026-12-23T16:26:16+00:00",
+  "created_by": "local-submit"
+}
