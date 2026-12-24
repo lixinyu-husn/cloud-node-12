@@ -1,0 +1,23 @@
+{
+  "id": "eff-20261224T164317-3",
+  "status": "ok",
+  "started_at": "2026-12-24T08:43:37+00:00",
+  "finished_at": "2026-12-24T08:43:37+00:00",
+  "duration_sec": 0.0,
+  "runner": "github-actions",
+  "runner_os": "posix",
+  "payload": {
+    "type": "shell",
+    "keys": [
+      "cmd"
+    ]
+  },
+  "files": [
+    {
+      "path": "RESULT.md",
+      "bytes": 51
+    }
+  ],
+  "stdout_tail": "",
+  "exit_code": 0
+}
