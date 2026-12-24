@@ -1,0 +1,18 @@
+{
+  "source": "Wikipedia allpages",
+  "lang": "en",
+  "total_titles": 5000,
+  "shards": [
+    {
+      "shard": "wiki_titles_en_v2.txt.gz",
+      "raw": 107958,
+      "gz": 45504,
+      "lang": "en",
+      "count": 5000,
+      "errors": [
+        "HTTP Error 429: Too Many Requests"
+      ]
+    }
+  ],
+  "at": "2026-12-24T00:56:41.655385+00:00"
+}
