@@ -1,0 +1,11 @@
+{
+  "id": "perf-e2e-20261225-3",
+  "type": "fetch",
+  "payload": {
+    "urls": [
+      "https://example.com"
+    ]
+  },
+  "created_at": "2026-12-25T15:15:09+00:00",
+  "created_by": "local-submit"
+}
