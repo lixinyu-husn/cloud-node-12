@@ -1,0 +1,28 @@
+{
+  "id": "qqgrp-closed4-20261226",
+  "status": "ok",
+  "started_at": "2026-12-26T02:47:50+00:00",
+  "finished_at": "2026-12-26T02:47:53+00:00",
+  "duration_sec": 3.35,
+  "runner": "github-actions",
+  "runner_os": "posix",
+  "payload": {
+    "type": "python",
+    "keys": [
+      "entry",
+      "files"
+    ]
+  },
+  "files": [
+    {
+      "path": "closed_probe4.json",
+      "bytes": 2008
+    },
+    {
+      "path": "closed_probe4.py",
+      "bytes": 4373
+    }
+  ],
+  "stdout_tail": "PAGE 千鱼QQ群搜索与批量加群专家 200 links 0 sample False\nPAGE 天缘QQ批量加群软件 200 links 0 sample False\nPAGE 小烤包2014QQ批量自动加群 200 links 0 sample False\nDONE -> /home/runner/work/cloud-node-12/cloud-node-12/results/qqgrp-closed4-20261226/closed_probe4.json\n",
+  "exit_code": 0
+}
