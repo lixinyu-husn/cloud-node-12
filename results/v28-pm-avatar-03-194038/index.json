@@ -1,0 +1,9 @@
+[
+  {
+    "url": "https://api.openalex.org/publishers?sort=cited_by_count:desc&per-page=25&page=1",
+    "status": 200,
+    "content_type": "application/json",
+    "bytes": 77347,
+    "file": "fetch_000.txt"
+  }
+]
