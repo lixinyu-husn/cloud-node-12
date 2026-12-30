@@ -1,0 +1,1 @@
+{"lane": 4, "domain": "scholar_datacite", "category": "text", "url": "https://api.datacite.org/dois?query=climate%20change&page[size]=100&page[number]=1", "count": 0, "error": "The read operation timed out", "errors": ["The read operation timed out", "The read operation timed out", "The read operation timed out", "The read operation timed out"], "items": []}
