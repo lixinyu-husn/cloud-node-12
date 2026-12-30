@@ -1,0 +1,1 @@
+{"lane": 13, "domain": "sw_conda", "category": "software", "url": "https://api.anaconda.org/search?q=ai&size=100", "count": 0, "error": "HTTP Error 400: Bad Request", "items": []}
