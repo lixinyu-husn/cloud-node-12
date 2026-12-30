@@ -1,0 +1,21 @@
+{
+  "key_id": "K13",
+  "generation": 1,
+  "salt": "34ee3fb382e613a23d4c86c05872786c",
+  "owner_name": "陈",
+  "owner_uid": "e6cd3eea-d77b-4424-b508-0bf006b24474",
+  "base_fp": "8ffe6889989e",
+  "server_repo": "lixinyu-husn/cloud-node-12",
+  "envelope": "keys/K13-gen1.enc",
+  "cron": "12 */2 * * *",
+  "concurrency_group": "eternal-K13",
+  "triad_group": "T05",
+  "triad_role": "A",
+  "peers": [
+    "K14",
+    "K15",
+    "K49",
+    "K50"
+  ],
+  "credential_status": "pending_relogin"
+}
